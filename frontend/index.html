@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OTP Auth Web Tool</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<main class="container">
+
+  <hgroup>
+    <h1>OTP Auth Web Tool</h1>
+    <p>Decrypt, edit and re-encrypt OTP Auth <code>.otpauthdb</code> backups — and import Google Authenticator codes. Runs locally; your passwords and secrets never leave this machine.</p>
+  </hgroup>
+
+  <!-- Tool 1 ---------------------------------------------------------------->
+  <article id="tool1">
+    <header><strong>Tool 1 — Decrypt / Encrypt database</strong></header>
+
+    <details open>
+      <summary>Decrypt a backup</summary>
+      <form id="decrypt-form">
+        <label>Encrypted backup (.otpauthdb)
+          <input type="file" id="decrypt-file" accept=".otpauthdb" required>
+        </label>
+        <label>Password
+          <input type="password" id="decrypt-pass" required autocomplete="off">
+        </label>
+        <button type="submit">Decrypt</button>
+      </form>
+      <p id="decrypt-status"></p>
+
+      <div id="decrypt-results" hidden>
+        <figure>
+          <table id="accounts-table"><thead><tr>
+            <th>#</th><th>Issuer</th><th>Label</th><th>Type</th><th>Algo</th><th>Digits</th><th>Period</th>
+          </tr></thead><tbody></tbody></table>
+        </figure>
+        <label>Decrypted accounts (JSON — edit then re-encrypt below)
+          <textarea id="accounts-json" rows="10" spellcheck="false"></textarea>
+        </label>
+        <button id="download-json" class="secondary">Download JSON</button>
+        <button id="toggle-qr" class="secondary outline">Show / hide QR codes</button>
+        <div id="qr-codes" class="grid" hidden></div>
+      </div>
+    </details>
+
+    <details>
+      <summary>Encrypt accounts → download backup</summary>
+      <form id="encrypt-form">
+        <label>Accounts (JSON array)
+          <textarea id="encrypt-json" rows="8" spellcheck="false"
+            placeholder='[{"label":"me@example.com","issuer":"GitHub","secret":"JBSWY3DPEHPK3PXP","type":"totp","algorithm":"sha1","digits":6,"period":30}]'></textarea>
+        </label>
+        <label>Password (for the new encrypted file)
+          <input type="password" id="encrypt-pass" required autocomplete="off">
+        </label>
+        <button type="submit">Encrypt &amp; download .otpauthdb</button>
+      </form>
+      <p id="encrypt-status"></p>
+    </details>
+  </article>
+
+  <!-- Tool 2 ---------------------------------------------------------------->
+  <article id="tool2">
+    <header><strong>Tool 2 — Add Google Authenticator codes</strong></header>
+    <p>Upload an existing encrypted backup, paste the JSON array exported from your Google Authenticator QR (the CyberChef recipe output), and download the merged, re-encrypted backup.</p>
+    <form id="ga-form">
+      <label>Encrypted backup (.otpauthdb)
+        <input type="file" id="ga-file" accept=".otpauthdb" required>
+      </label>
+      <label>Password (also used for the re-encrypted output)
+        <input type="password" id="ga-pass" required autocomplete="off">
+      </label>
+      <label>Google Authenticator JSON (array)
+        <textarea id="ga-json" rows="10" spellcheck="false" required
+          placeholder='[{"secret":"...","name":"Test","issuer":"","algorithm":"SHA1","digits":"SIX","type":"TOTP","counter":0,"uniqueId":"","totpSecret":"ASDFASDFSDF"}]'></textarea>
+      </label>
+      <button type="submit">Add &amp; download encrypted backup</button>
+    </form>
+    <p id="ga-status"></p>
+  </article>
+
+  <footer>
+    <small>OTP Auth is a third-party app; this tool reverse-engineers its backup format for personal data recovery/migration. Use only with your own data.</small>
+  </footer>
+
+</main>
+</body>
+</html>
