@@ -17,12 +17,20 @@ secrets are processed in memory and are never written to disk or logged.
 ## Quick start
 
 ```bash
-uv venv --python 3.14            # first time only
+uv python install 3.12                       # uv's own self-contained Python
+uv venv --python 3.12                         # first time only
 uv pip install -r backend/requirements.txt
-./run.sh                         # serves API + frontend on http://127.0.0.1:8000
+./run.sh                                       # API + frontend on http://127.0.0.1:8000
 ```
 
 Then open <http://127.0.0.1:8000>.
+
+> **macOS / Homebrew note:** don't use Homebrew's `python@3.14` directly — its
+> `pyexpat` is currently linked against the wrong `libexpat`, which breaks both
+> `pip` and `plistlib` (`Symbol not found: _XML_SetAllocTrackerActivationThreshold`).
+> Letting `uv` manage the interpreter (commands above) avoids it entirely. To
+> instead repair Homebrew: `brew update && brew upgrade expat python@3.14`
+> (or `brew reinstall python@3.14`).
 
 ## How it works
 
